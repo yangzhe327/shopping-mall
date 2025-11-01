@@ -1,0 +1,42 @@
+<view class="page-container">
+  <!-- 用户信息部分 -->
+  <view class="user-info-section">
+    <view class="avatar-section">
+      <image class="avatar" src="../../images/avatar.png" mode="aspectFill"></image>
+      <text class="username">用户名</text>
+    </view>
+    
+    <view class="points-section">
+      <text class="points-title">我的积分</text>
+      <view class="points-value">
+        <text>{{points}} 分</text>
+        <button size="mini" bindtap="redeemPoints" disabled="{{points < 3}}">兑换啤酒</button>
+      </view>
+    </view>
+  </view>
+  
+  <!-- 推荐码部分 -->
+  <view class="referral-section">
+    <text class="section-title">我的推荐码</text>
+    <view class="referral-code-display">
+      <text class="referral-code">{{referralCode}}</text>
+      <button size="mini" bindtap="copyReferralCode">复制</button>
+    </view>
+    <text class="referral-description">将此推荐码分享给朋友，当他们使用你的推荐码购买商品时，你将获得积分！每获得3个积分可以兑换一箱啤酒。</text>
+  </view>
+  
+  <!-- 订单历史部分 -->
+  <view class="orders-section">
+    <text class="section-title">我的订单</text>
+    <view class="order-list" wx:if="{{orders.length > 0}}">
+      <view class="order-item" wx:for="{{orders}}" wx:key="id">
+        <text>订单号: {{item.orderId}}</text>
+        <text>金额: ¥{{item.amount}}</text>
+        <text>时间: {{item.date}}</text>
+      </view>
+    </view>
+    <view class="no-orders" wx:else>
+      <text>暂无订单</text>
+    </view>
+  </view>
+</view>

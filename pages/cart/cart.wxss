@@ -1,0 +1,94 @@
+.cart-container {
+  padding: 20rpx;
+}
+
+.cart-item {
+  background: #fff;
+  border-radius: 10rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 10rpx rgba(0, 0, 0, 0.1);
+}
+
+.item-name {
+  font-size: 32rpx;
+  font-weight: bold;
+  display: block;
+}
+
+.item-details {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20rpx;
+}
+
+.item-price {
+  font-size: 28rpx;
+  color: #e64340;
+}
+
+.item-price.free-beer {
+  color: #09bb07;
+}
+
+.quantity-controls {
+  display: flex;
+  align-items: center;
+}
+
+.quantity {
+  margin: 0 20rpx;
+  font-size: 28rpx;
+}
+
+.referral-section {
+  margin: 30rpx 0;
+}
+
+.referral-section input {
+  border: 1rpx solid #ccc;
+  padding: 0 20rpx;
+  border-radius: 10rpx;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 28rpx;
+  height: 90rpx;
+  line-height: 90rpx;
+}
+
+.checkout-section {
+  position: fixed;
+  bottom: 20rpx;
+  left: 20rpx;
+  right: 20rpx;
+  background: #fff;
+  padding: 20rpx;
+  border-radius: 10rpx;
+  box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.total-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.checkout-btn {
+  margin: 0;
+  background-color: #e64340;
+  color: white;
+  border-radius: 10rpx;
+}
+
+.empty-cart {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 200rpx;
+  height: 100%;
+  font-size: 32rpx;
+  color: #999;
+}

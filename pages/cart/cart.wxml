@@ -1,0 +1,31 @@
+<view class="page-container">
+  <view class="cart-container" wx:if="{{cart.length > 0}}">
+    <view class="cart-items">
+      <view class="cart-item" wx:for="{{cart}}" wx:key="id">
+        <text class="item-name">{{item.name}}</text>
+        <view class="item-details">
+          <text class="item-price" wx:if="{{item.id !== 999}}">¥{{item.price}} × {{item.quantity}}</text>
+          <text class="item-price free-beer" wx:else>免费兑换 × {{item.quantity}}</text>
+          <view class="quantity-controls">
+            <button size="mini" bindtap="decreaseQuantity" data-id="{{item.id}}">-</button>
+            <text class="quantity">{{item.quantity}}</text>
+            <button size="mini" bindtap="increaseQuantity" data-id="{{item.id}}">+</button>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="referral-section">
+      <input placeholder="请输入推荐码(可选)" bindinput="onReferralInput" value="{{referralCode}}"/>
+    </view>
+    
+    <view class="checkout-section">
+      <text class="total-text">总计: ¥{{totalPrice}}</text>
+      <button class="checkout-btn" bindtap="checkout">结算</button>
+    </view>
+  </view>
+  
+  <view class="empty-cart" wx:else>
+    <text>购物车为空</text>
+  </view>
+</view>
